@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Matrix Rain - Terminal Screensaver for macOS
-Author: Vinicius Guimarães (@sohamvates)
+Author: @sohamvates
 GitHub: https://github.com/sohamvates/matrix-rain-macos
 License: MIT
 """

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Matrix Rain - Installer for macOS
-# Author: Vinicius Guimarães (@sohamvates)
+# Author: @sohamvates
 # GitHub: https://github.com/sohamvates/matrix-rain-macos
 # License: MIT
 

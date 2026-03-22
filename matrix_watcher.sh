@@ -1,6 +1,6 @@
 #!/bin/bash
 # Matrix Rain - Sleep/Wake Event Watcher
-# Author: Vinicius Guimarães (@sohamvates)
+# Author: @sohamvates
 # GitHub: https://github.com/sohamvates/matrix-rain-macos
 # License: MIT
 
