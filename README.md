@@ -1,5 +1,7 @@
 # Matrix Rain for macOS
 
+![Matrix Rain Demo](assets/demo.png)
+
 > Terminal screensaver with the Matrix Rain effect — lightweight, no dependencies, runs natively on macOS.
 
 **By [@sohamvates](https://github.com/sohamvates)**
