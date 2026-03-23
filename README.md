@@ -2,34 +2,28 @@
 
 ![Matrix Rain Demo](assets/demo.png)
 
-> Terminal screensaver with the Matrix Rain effect — lightweight, no dependencies, runs natively on macOS.
+> Matrix Rain screensaver for macOS — Terminal version and native System screensaver, lightweight, no external dependencies.
 
 **By [@sohamvates](https://github.com/sohamvates)**
 
 ---
 
-## What it does
+## Two versions included
 
-- Renders the classic **Matrix digital rain** effect directly in your Terminal
-- Starts **automatically when your Mac sleeps** (via LaunchAgent)
-- Stops **automatically when you wake your Mac**
-- Uses only Python 3 standard library — **zero external dependencies**
-- Works on **macOS 10.15 Catalina and newer**
+| Version | How it works | Requirements |
+|---|---|---|
+| **Terminal** | Runs in any Terminal window | Python 3 |
+| **System Screensaver** | Appears in System Settings → Screen Saver | Swift (Xcode CLT) |
 
 ---
 
 ## Requirements
 
-| Requirement | Version |
-|---|---|
-| macOS | 10.15 Catalina or newer |
-| Python 3 | 3.6 or newer (usually pre-installed) |
-
-> **Check if Python 3 is available:**
-> ```bash
-> python3 --version
-> ```
-> If not found, install it: `xcode-select --install`
+| Version | Requirement | How to install |
+|---|---|---|
+| Terminal | Python 3.6+ | `xcode-select --install` |
+| System Screensaver | Swift (Xcode CLT) | `xcode-select --install` |
+| Both | macOS 11.0+ | — |
 
 ---
 
@@ -44,20 +38,52 @@ cd matrix-rain-macos
 bash install.sh
 ```
 
-That's it. The installer will:
-- Copy the scripts to your home directory
-- Generate and load the LaunchAgent (auto-start on sleep)
-- Verify your Python 3 installation
+The installer asks which version you want:
+
+```
+  Choose installation type:
+
+  1) Terminal screensaver   — run manually in any Terminal window
+  2) System screensaver     — appears in System Settings → Screen Saver
+  3) Both
+```
 
 ---
 
-## Test it right now
+## Terminal version — usage
 
 ```bash
 python3 ~/.matrix_rain.py
 ```
 
 Press `Ctrl+C` to stop.
+
+### Customize
+
+Create `~/.matrix_config` to override defaults:
+
+```
+speed=0.05
+density=100
+min_length=5
+max_length=20
+```
+
+---
+
+## System Screensaver — activation
+
+After installing option 2 or 3:
+
+1. Open **System Settings → Screen Saver**
+2. Select **Matrix Rain** from the list
+3. If macOS shows a security warning:
+   - Go to `~/Library/Screen Savers/`
+   - Right-click `Matrix-Rain.saver` → **Open**
+   - Or: **System Settings → Privacy & Security → Allow**
+
+> This screensaver is signed ad-hoc (not with an Apple Developer certificate).
+> The security prompt appears only once on first run.
 
 ---
 
@@ -67,51 +93,42 @@ Press `Ctrl+C` to stop.
 bash uninstall.sh
 ```
 
-Removes all scripts, the LaunchAgent, and optionally config/log files.
-
----
-
-## Customization
-
-Create a file `~/.matrix_config` to override defaults:
-
-```
-speed=0.05        # animation speed (lower = faster)
-density=100       # number of columns (drops)
-min_length=5      # minimum drop length
-max_length=20     # maximum drop length
-```
+Removes all installed files cleanly:
+- Terminal scripts (`~/.matrix_rain.py`, `~/.matrix_watcher.sh`)
+- LaunchAgent
+- System screensaver (`~/Library/Screen Savers/Matrix-Rain.saver`)
+- Optionally: config and log files
 
 ---
 
 ## Compatibility
 
-| macOS Version | Compatible | Notes |
+| macOS | Terminal | System Screensaver |
 |---|---|---|
-| Sequoia 15 | ✅ | Full support |
-| Sonoma 14 | ✅ | Full support |
-| Ventura 13 | ✅ | Full support |
-| Monterey 12 | ✅ | Full support |
-| Big Sur 11 | ✅ | Full support |
-| Catalina 10.15 | ✅ | Full support |
-| Mojave 10.14 | ⚠️ | Install Python 3 via [Homebrew](https://brew.sh) first |
+| Sequoia 15 | ✅ | ✅ |
+| Sonoma 14 | ✅ | ✅ |
+| Ventura 13 | ✅ | ✅ |
+| Monterey 12 | ✅ | ✅ |
+| Big Sur 11 | ✅ | ✅ |
+| Catalina 10.15 | ✅ | ⚠️ Untested |
 
 ---
 
-## How it works
+## Project structure
 
 ```
-install.sh
-  └── copies matrix_rain.py     → ~/.matrix_rain.py
-  └── copies matrix_watcher.sh  → ~/.matrix_watcher.sh
-  └── generates plist           → ~/Library/LaunchAgents/com.matrix.watcher.plist
-  └── loads LaunchAgent         → runs watcher on login
-
-LaunchAgent (com.matrix.watcher)
-  └── starts matrix_watcher.sh in daemon mode
-  └── watcher detects sleep/wake events
-      ├── on sleep → opens Terminal and runs matrix_rain.py
-      └── on wake  → kills the Matrix process after 10 seconds
+matrix-rain-macos/
+├── install.sh            ← interactive installer (terminal + screensaver)
+├── uninstall.sh          ← clean removal of all components
+├── matrix_rain.py        ← terminal screensaver (Python 3)
+├── matrix_watcher.sh     ← sleep/wake watcher (auto-start on sleep)
+├── assets/
+│   └── demo.png          ← demo screenshot
+└── saver/
+    ├── MatrixRainView.swift  ← screensaver source (Swift)
+    ├── Info.plist            ← bundle configuration
+    ├── build.sh              ← compiles the .saver bundle
+    └── install_saver.sh      ← installs the .saver only
 ```
 
 ---
@@ -122,4 +139,4 @@ MIT — free to use, modify, and distribute.
 
 ---
 
-*Made with ❤️ by [@sohamvates](https://github.com/sohamvates)*
+*Made by [@sohamvates](https://github.com/sohamvates)*
